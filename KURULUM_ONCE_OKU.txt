@@ -1,0 +1,59 @@
+SMARTDATA AI - KURULUM ONCESI OKU
+
+Bu kaynak kod paketinde asagidaki dosya ve klasorler bilerek yoktur:
+
+- db.sqlite3
+- .env
+- frontend/.env
+- .venv / venv / env
+- frontend/node_modules
+- frontend/dist
+- media icindeki kullanici dosyalari
+
+Bunlar kaynak kod degil, lokal calisma dosyalaridir. Proje ilk kez calistirilirken yeniden olusturulmalidir.
+
+1) Backend kurulumu
+
+Proje kok klasorunde:
+
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py runserver 8000
+
+Not:
+db.sqlite3 dosyasi migrate komutundan sonra otomatik olusur.
+Normal kurulum icin makemigrations calistirmaya gerek yoktur.
+Makemigrations sadece model dosyalari degistirilirse gereklidir.
+
+2) Frontend kurulumu
+
+Ayrı bir terminalde:
+
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+
+frontend/.env icinde backend portu su sekilde olmalidir:
+
+VITE_API_PORT=8000
+
+3) Uygulama adresi
+
+Tarayicida:
+
+http://127.0.0.1:5100/
+
+4) AI ayarlari
+
+AI API anahtari olmadan da uygulama acilir. Bu durumda .env icindeki varsayilan AI_PROVIDER=fallback kullanilir.
+Gercek AI yorumlari icin .env dosyasinda GROQ_API_KEY, OPENROUTER_API_KEY veya GEMINI_API_KEY alanlarindan en az biri doldurulabilir.
+
+5) Kayıt / giriş notu
+
+Kayıt ve giriş işlemleri için önce backend tarafında migrate komutu çalışmış olmalıdır.
+Eğer tarayıcıda eski bir access_token kaldıysa "Verilen token hiçbir token tipi için geçerli değil" uyarısı görülebilir.
+Bu durumda tarayıcı localStorage temizlenebilir veya farklı/gizli pencereyle tekrar denenebilir.
+Güncel frontend kodu login ve register isteklerinde eski token göndermeyecek şekilde düzenlenmiştir.
